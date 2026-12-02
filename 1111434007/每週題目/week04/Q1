@@ -1,0 +1,19 @@
+#include <stdio.h>
+int main()
+{
+	int score;
+	double total = 0;
+	int count = 0;
+	double avg;
+	printf("請輸入成績(負數結束):");
+	scanf_s("%d", &score);
+	while (score >= 0)
+	{
+		total = total + score;
+		count = count + 1;
+		printf("請輸入成績(負數結束):");
+		scanf_s("%d", &score);
+	}
+	avg = total / count;
+	printf("平均 = %f ", avg);
+}
