@@ -1,0 +1,63 @@
+#include <stdio.h>
+int main(void)
+{
+	int A,B,C,D;
+	int MAX,x,y,z;
+	int temp;
+	printf("請輸入4個整數:");
+	scanf_s("%d %d %d %d", &A, &B, &C, &D);
+
+	if (A > B && A > C && A > D)
+	{
+		MAX = A;
+		x = B;
+		y = C;
+		z = D;
+	}
+	else if (B > A && B > C && B > D)
+	{
+		MAX = B;
+		x = A;
+		y = C;
+		z = D;
+	}
+	else if (C > A && C > B && C > D)
+	{
+		MAX = C;
+		x = A;
+		y = B;
+		z = D;
+	}
+	else 
+	{
+		MAX = D;
+		x = A;
+		y = B;
+		z = C;
+	}
+
+
+
+
+	if (x<y)
+	{
+		temp =x;
+		x = y;
+		y=temp;
+	}
+	
+	if (x < z)
+	{
+		temp = x;
+		x = z;
+		z = temp;
+	}
+	if (y < z)
+	{
+		temp = y;
+		y = z;
+		z = temp;
+	}
+	printf("由大到小: %d %d %d %d\n", MAX, x, y, z);
+	return 0;
+}
