@@ -23,3 +23,10 @@ void sort_array(int data[5][four], int aaa, int k) {
 	printf("請輸入0或1(0:由大到小，1: 由小到大)");
 	scanf_s("%d", &k);
 }
+void swap(double *a, double *b) {
+    for (int col = 0; col < 4; col++) {
+        double temp = a[col];
+        a[col] = b[col];
+        b[col] = temp;
+    }
+}
