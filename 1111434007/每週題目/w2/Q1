@@ -22,3 +22,4 @@ int main(void)
 	printf("%d*%d=%d\n", integer1, integer2 , sum2);
 	printf("%d/%d=%d\n", integer1, integer2 , sum3);
 } 
+
