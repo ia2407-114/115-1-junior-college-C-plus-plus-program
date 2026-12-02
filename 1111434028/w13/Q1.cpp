@@ -6,7 +6,8 @@
 #define four 4
 #define five 5
 
-void sort_array(int[][four], int, int);
+void sort_array(float[][four], int, int);
+void swap(float *, float *);
 int main() {
 	float data[five][four] = {
 	{ 1, 60,59,(data[zero][one] + data[zero][two]) / two },//學號 數學 英文 平均
