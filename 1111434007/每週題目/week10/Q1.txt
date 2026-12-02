@@ -8,20 +8,20 @@ int main(void)
     int a[SIZE];
     int flag;
 
-    printf("¿é¤J10µ§¾ã¼Æ¸ê®Æ:\n");
+    printf("è¼¸å…¥10ç­†æ•´æ•¸è³‡æ–™:\n");
     for (int i = 0; i < SIZE; i++)
     {
         scanf_s("%d", &a[i]); 
     }
 
-    puts("\n­ì©l±Æ¦C:");
+    puts("\nåŽŸå§‹æŽ’åˆ—:");
     for (size_t i = 0; i < SIZE; ++i) {
         printf("%4d", a[i]);
     }
     puts("\n");
 
    
-    printf("½Ð¿é¤J±Æ§Ç¤è¦¡ (0:¥Ñ¤j¨ì¤p, 1:¥Ñ¤p¨ì¤j): ");
+    printf("è«‹è¼¸å…¥æŽ’åºæ–¹å¼ (0:ç”±å¤§åˆ°å°, 1:ç”±å°åˆ°å¤§): ");
     scanf_s("%d", &flag);
 
     sort(a, SIZE, flag);
@@ -48,13 +48,13 @@ void sort(int data[], int len, int flag)
 
     puts("\n");
     if (flag == 0) {
-        puts(" ¥Ñ¤j¨ì¤p:");
+        puts(" ç”±å¤§åˆ°å°:");
     }
     else if (flag == 1) {
-        puts(" ¥Ñ¤p¨ì¤j:");
+        puts(" ç”±å°åˆ°å¤§:");
     }
     else {
-        puts("ºX¼Ð¿é¤J¿ù»~¡Aºû«ù­ì©l±Æ¦C:");
+        puts("æ——æ¨™è¼¸å…¥éŒ¯èª¤ï¼Œç¶­æŒåŽŸå§‹æŽ’åˆ—:");
     }
 
     for (int i = 0; i < len; ++i) {
