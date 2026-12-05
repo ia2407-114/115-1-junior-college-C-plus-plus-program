@@ -1,80 +1,67 @@
 #include <stdio.h>
-#define ROWS 5
-#define COLS 4
-void calc_avg(float arr[][COLS], int n);
-void print_table(float arr[][COLS], int n);
-void sort_array(float arr[][COLS], int n, int flag);
+#define x 5
+#define y 4
+void sort_array(float students[][y], int n, int flag);
 void swap(float* a, float* b, int cols);
 
 int main() {
-	float students[ROWS][COLS] = {
-		{ 1, 90, 80, 0 },
-		{ 2, 70, 81, 0 },
-		{ 3, 100, 90, 0 },
-		{ 4, 60, 70, 0 },
-		{ 5, 85, 95, 0 }
+	int flag=0;
+	int n=0;
+	float students[x][y] = {
+		{1,10,10,0},
+		{2,20,20,0},
+		{3,30,30,0},
+		{4,40,40,0},
+		{5,50,50,0}
 	};
-	int n = ROWS;
-	int flag = 0;
-	calc_avg(students, n);
-
-	printf("=== Original Data ===\n");
-	print_table(students, n);
-
-	printf("\nB TO S ==> 0  ;  S TO B ==> 1\n");
+	for (int i = 0;i < x;i++) {
+		students[i][3] = (students[i][1] + students[i][2]) / 2.0f;
+	}
+	for (int i = 0;i < x;i++) {
+		printf("%.0f\t% .0f\t% .0f\t% .1f\t\n", students[i][0], students[i][1], students[i][2], students[i][3]);
+		n += 1;
+	}
+	printf("B TO S==> 0 , S TO B==> 1\n");
 	scanf_s("%d", &flag);
 
 	sort_array(students, n, flag);
 
 	if (flag == 0) {
-		printf("\n=== Sorted Report (B TO S) ===\n");
-		print_table(students, n);
+		printf("B TO C ==>  \n");
+		for (int i = 0;i < x;i++) {
+			printf("%.0f\t%.0f\t%.0f\t%.1f\n", students[i][0], students[i][1], students[i][2], students[i][3]);
+		}
 	}
 	else if (flag == 1) {
-		printf("\n=== Sorted Report (S TO B) ===\n");
-		print_table(students, n);
+		for (int i = 0;i < x;i++) {
+			printf("%.0f\t%.0f\t%.0f\t%.1f\n", students[i][0], students[i][1], students[i][2], students[i][3]);
+		}
 	}
-	else {
-		printf("\nInvalid flag!\n");
-	}
+
 	return 0;
 }
-
-void calc_avg(float arr[][COLS], int n) {
-	for (int i = 0; i < n; i++) {
-		arr[i][3] = (arr[i][1] + arr[i][2]) / 2.0f;
-	}
-}
-
-void print_table(float arr[][COLS], int n) {
-	printf("ID\tMath\tEng\tAvg\n");
-	for (int i = 0; i < n; i++) {
-		printf("%.0f\t%.0f\t%.0f\t%.1f\n", arr[i][0], arr[i][1], arr[i][2], arr[i][3]);
-	}
-}
-
-void sort_array(float arr[][COLS], int n, int flag) {
-	for (int i = 0; i < n - 1; i++) {
-		for (int j = i + 1; j < n; j++) {
-			if (flag == 0) {
-				if (arr[i][3] < arr[j][3]) {
-					swap(&arr[i][0], &arr[j][0], COLS);
+void sort_array(float students[][y], int n, int flag) {
+		for (int i = 0;i < n-1;i++) {
+			for (int j = i+1;j < n;j++) {
+				if (flag == 0) {
+					if (students[i][3]<students[j][3]) {
+						swap(&students[i][0], &students[j][0],y);
+					}
 				}
-			}
-			else if (flag == 1) {
-				if (arr[i][3] > arr[j][3]) {
-					swap(&arr[i][0], &arr[j][0], COLS);
+				else if(flag==1)
+				{
+					if (students[i][3] > students[j][3]) {
+						swap(&students[i][0], &students[j][0], y);
+					}
 				}
 			}
 		}
+}
+void swap(float* a, float* b,int cols) {
+	for (int i = 0;i < cols;i++) {
+		float temp = *(a + i);
+		*(a + i) = *(b + i);
+		*(b + i) = temp;
 	}
 }
 
-void swap(float* a, float* b, int cols) {
-	float temp = 0;
-	for (int k = 0; k < cols; k++) {
-		temp = *(a + k);
-		*(a + k) = *(b + k);
-		*(b + k) = temp;
-	}
-}
