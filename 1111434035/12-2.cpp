@@ -62,7 +62,7 @@ void sort_array(float arr[][COLS], int n, int flag) {
 				}
 			}
 			else if (flag == 1) {
-				if (arr[i][0] > arr[j][0]) {
+				if (arr[i][3] > arr[j][3]) {
 					swap(&arr[i][0], &arr[j][0], COLS);
 				}
 			}
