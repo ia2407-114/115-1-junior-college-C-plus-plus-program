@@ -1,0 +1,55 @@
+#include <stdio.h>
+int main(void)
+{
+    int char1;
+    int a = 0, b = 0, c = 0, d = 0, f = 0;
+
+    printf("輸入字母(不分大小寫)，輸入 Ctrl+Z 結束\n");
+
+    while ((char1 = getchar()) != EOF)
+    {
+        switch (char1)
+        {
+        case 'a':
+        case 'A':
+            a++;
+            break;
+
+        case 'b':
+        case 'B':
+            b++;
+            break;
+
+        case 'c':
+        case 'C':
+            c++;
+            break;
+
+        case 'd':
+        case 'D':
+            d++;
+            break;
+
+        case 'f':
+        case 'F':
+            f++;
+            break;
+
+        case '\n':
+        case '\r':
+            break;
+
+        default:
+            printf("錯誤：輸入的字元 %c 不符合等第規定\n", char1);
+            break;
+        }
+    }
+
+    printf("\n等第統計結果：\n");
+    printf("A: %d\n", a);
+    printf("B: %d\n", b);
+    printf("C: %d\n", c);
+    printf("D: %d\n", d);
+    printf("F: %d\n", f);
+
+}
