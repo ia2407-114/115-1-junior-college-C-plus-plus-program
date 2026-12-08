@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <math.h>
+
+int main(void)
+{
+   double principal; // starting principal
+   double rate; // annual interest rate
+   double mb;
+   double amount = 0;
+   int year = 1;
+   double poww;
+
+   printf("請輸入本金:");
+   scanf_s("%lf", &principal);
+   printf("請輸入利率:");
+   scanf_s("%lf", &rate);
+   printf("請輸入存款目標:");
+   scanf_s("%lf", &mb);
+
+   printf("%4s%21s\n", "Year", "Amount on deposit");
+
+   for (year = 1; amount < mb; ++year)
+   {
+       poww = 1;
+       for (int i = 1; i <= year; ++i)
+           poww = poww * (1.0 + rate);
+
+       amount = principal * poww;
+
+       printf("%4d%21.2f\n", year, amount);
+   }
+   printf("第%d年後達成目標", year - 1);
+}
