@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+double PiPi(int n);
+
+int main(void)
+{
+    int n;
+    double result;
+
+    printf("請輸入計算項目數量 n：");
+    scanf_s("%d", &n);
+
+    result = PiPi(n);
+
+    printf("計算結果：%.10f\n", result);
+
+    return 0;
+}
+
+double PiPi(int n)
+{
+    double sum = 0.0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (i % 2 == 0)
+            sum += 1.0 / (2 * i + 1);
+        else
+            sum -= 1.0 / (2 * i + 1);
+    }
+
+    return 4.0 * sum;
+}
