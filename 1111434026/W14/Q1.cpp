@@ -1,11 +1,11 @@
 #include<stdio.h>
 #define n 5
-void sort_array(char na[n][20], int s[n][4], int t);
+void sort_array(const char* na[n], int s[n][4], int t);
 void swap(int* a, int* b);
-void swaps(char* a, char* b);
+void swaps(const char** a, const char** b);
 
 int main() {
-    char name[n][20]{ "aa","bb","cc","dd","ee" };
+    const char* name[n]{ "aa","bb","cc","dd","ee" };
     int students[n][4] = {
     { 2, 72, 68,0 },
     { 11, 85, 90 ,0},
@@ -28,18 +28,18 @@ int main() {
 
     return 0;
 }
-void sort_array(char na[n][20], int s[5][4], int t) {
+void sort_array(const char* na[n], int s[5][4], int t) {
 
 
     for (int i = 0; i < n - 1; ++i) {
         for (int j = 0; j < n - i - 1; ++j) {
             if (t == 0 && s[j][3] < s[j + 1][3]) {
                 swap(&s[j][0], &s[j + 1][0]);
-                swaps(&na[j][0], &na[j + 1][0]);
+                swaps(&na[j], &na[j + 1]);
             }
             else if (t == 1 && s[j][3] > s[j + 1][3]) {
                 swap(&s[j][0], &s[j + 1][0]);
-                swaps(&na[j][0], &na[j + 1][0]);
+                swaps(&na[j], &na[j + 1]);
             }
         }
     }
@@ -56,10 +56,9 @@ void swap(int* a, int* b) {
         *(b + k) = temp;
     }
 }
-void swaps(char* a, char* b) {
-    for (int k = 0; k < 20; k++) {
-        int temp = *(a + k);
-        *(a + k) = *(b + k);
-        *(b + k) = temp;
-    }
+
+void swaps(const char** a, const char** b) {
+    const char* temp = *a;
+    *a = *b;
+    *b = temp;
 }
