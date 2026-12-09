@@ -3,16 +3,16 @@
 int main() 
 {
 	int score=0;
-	printf("½Ğ¿é¤J¤@¦ì¾Ç¥Íªº¦¨ÁZ====>");
+	printf("è«‹è¼¸å…¥ä¸€ä½å­¸ç”Ÿçš„æˆç¸¾====>");
 	scanf_s("%d", &score);
 	if (score >= 90)
-		puts("¦¨ÁZ¬°A");
+		puts("æˆç¸¾ç‚ºA");
 	else if (score >= 80)
-		puts("¦¨ÁZ¬°B");
+		puts("æˆç¸¾ç‚ºB");
 	else if (score >= 70)
-		puts("¦¨ÁZ¬°C");
+		puts("æˆç¸¾ç‚ºC");
 	else if (score >= 60)
-		puts("¦¨ÁZ¬°D");
+		puts("æˆç¸¾ç‚ºD");
 	else
-		puts("¦¨ÁZ¬°F");
+		puts("æˆç¸¾ç‚ºF");
 }
