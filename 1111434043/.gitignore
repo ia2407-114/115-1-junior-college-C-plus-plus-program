@@ -1,0 +1,18 @@
+# Visual Studio ignore
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+x64/
+x86/
+Debug/
+Release/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.tlog
+*.log
+*.sln
+*.vcxproj
+*.vcxproj.filters
