@@ -1,69 +1,79 @@
-//ÃD¥Ø1: «Ø¥ß¤@­Ó5x4ªº2ºû°}¦C¡A¤À§O¦s©ñ5­Ó¾Ç¥Íªº¾Ç¸¹¡B¼Æ¾Ç¡B­^¤å¡B¥­§¡¦¨ÁZ¡A
-// ¥Dµ{¦¡­t³d¦L¥X­ì©lªº¸ê®Æ¡A«Ø¥ß / ©I¥s¤@­Ósort_array()°Æµ{¦¡¡A¶Ç»¼¤T­Ó°Ñ¼Æ¡A
-// ¤À§O¬°: ¦r¦ê°}¦C¡B¦¨ÁZ°}¦C»P¤@­ÓºX¼Ğ(0:¥Ñ¤j¨ì¤p¡A1: ¥Ñ¤p¨ì¤j)¨ìsort_array()¤¤¡A
-// ¦A¼g¤@­Ó¸ê®Æ¤¬´«°Æµ{¦¡swap()¡A¨Ï¥Î¶Ç¦ì§}©I¥s(call by reference)ªº¤è¦¡¡A
-// ±N¨âµ§¾Ç¥Íªº(°}¦C)¸ê®Æ¶}©l¦ì§}¶Ç¤J¨ìswap() ¤¤¶i¦æ¥æ´«¡C
-// ³Ì«á¡A®Ú¾ÚºX¼Ğ±Æ§Ç«á¦L¥X¬üÆ[¤j¤èªº³øªí¡C
+//é¡Œç›®1: å»ºç«‹ä¸€å€‹5x4çš„2ç¶­é™£åˆ—ï¼Œåˆ†åˆ¥å­˜æ”¾5å€‹å­¸ç”Ÿçš„å­¸è™Ÿã€æ•¸å­¸ã€è‹±æ–‡ã€å¹³å‡æˆç¸¾ï¼Œ
+// ä¸»ç¨‹å¼è² è²¬å°å‡ºåŸå§‹çš„è³‡æ–™ï¼Œå»ºç«‹ / å‘¼å«ä¸€å€‹sort_array()å‰¯ç¨‹å¼ï¼Œå‚³éä¸‰å€‹åƒæ•¸ï¼Œ
+// åˆ†åˆ¥ç‚º: å­—ä¸²é™£åˆ—ã€æˆç¸¾é™£åˆ—èˆ‡ä¸€å€‹æ——æ¨™(0:ç”±å¤§åˆ°å°ï¼Œ1: ç”±å°åˆ°å¤§)åˆ°sort_array()ä¸­ï¼Œ
+// å†å¯«ä¸€å€‹è³‡æ–™äº’æ›å‰¯ç¨‹å¼swap()ï¼Œä½¿ç”¨å‚³ä½å€å‘¼å«(call by reference)çš„æ–¹å¼ï¼Œ
+// å°‡å…©ç­†å­¸ç”Ÿçš„(é™£åˆ—)è³‡æ–™é–‹å§‹ä½å€å‚³å…¥åˆ°swap() ä¸­é€²è¡Œäº¤æ›ã€‚
+// æœ€å¾Œï¼Œæ ¹æ“šæ——æ¨™æ’åºå¾Œå°å‡ºç¾è§€å¤§æ–¹çš„å ±è¡¨ã€‚
 #include<stdio.h>
 #define TALL 5
 #define FAT 4
-void sort_array(char *name[], double st[][FAT], int flag);
-void swap(double *p1,double *p2);
-void copy(char* ,char*);
+void sort_array(char name[][20], double st[][FAT], int flag);
+void swap(double* p1, double* p2);
+void copy(const char* left, char* right);
 int main() {
-    const char *name[TALL] =  {"Danny", "Mary", "Jimmy", "Peter", "Sue"} ;
+    const char* name[TALL] = { "Danny", "Mary", "Jimmy", "Peter", "Sue" };
     char name_copy[TALL][20];
 
-	double st[TALL][FAT] = {
+    double st[TALL][FAT] = {
         {1, 88, 95, 0},
         {2, 76, 82, 0},
         {3, 94, 91, 0},
         {4, 65, 70, 0},
         {5, 85, 88, 0}
     };
-    for (int i = 0;i < TALL;i++) {
+    for (int i = 0; i < TALL; i++) {
+        copy(name[i], name_copy[i]);
         st[i][3] = (st[i][1] + st[i][2]) / 2;
     }
-    printf("­ì©lªº¸ê®Æ\n¾Ç¸¹:\t¼Æ¾Ç:\t­^¤å:\t¥­§¡¦¨ÁZ:\n");
-    for (int i = TALL - 5;i < TALL;i++) {
-        printf("%.0lf\t%.1lf\t%.1lf\t%.1lf\n", st[i][0], st[i][1], st[i][2], st[i][3]);
+    printf("åŸå§‹çš„è³‡æ–™\nå§“å\tå­¸è™Ÿ:\tæ•¸å­¸:\tè‹±æ–‡:\tå¹³å‡æˆç¸¾:\n");
+    for (int i = 0; i < TALL; i++) {
+        printf("%s\t%.0lf\t%.1lf\t%.1lf\t%.1lf\n", name_copy[i], st[i][0], st[i][1], st[i][2], st[i][3]);
     }
-    int flag=0;
-    printf("¿é¤JºX¼Ğ(0:¥Ñ¤j¨ì¤p¡A1: ¥Ñ¤p¨ì¤j)");
-    scanf_s("%d", flag);
-    sort_array(name_copy,st,flag);
+    int flag = 0;
+    printf("è¼¸å…¥æ——æ¨™(0:ç”±å¤§åˆ°å°ï¼Œ1: ç”±å°åˆ°å¤§)");
+    scanf_s("%d", &flag);
+    sort_array(name_copy, st, flag);
 
+    printf("\næ’åºå¾Œçš„è³‡æ–™\nå§“å\tå­¸è™Ÿ:\tæ•¸å­¸:\tè‹±æ–‡:\tå¹³å‡æˆç¸¾:\n");
+    for (int i = 0; i < TALL; i++) {
+        printf("%s\t%.0lf\t%.1lf\t%.1lf\t%.1lf\n", name_copy[i], st[i][0], st[i][1], st[i][2], st[i][3]);
+    }
 }
-void sort_array(char* name[], double st[][FAT], int flag) {
-    for (int i = 0;i < TALL;i++) {
-        for (int j = 0;j < TALL - i-1 ;j++) {
-            if (flag == 0) {//0:¥Ñ¤j¨ì¤p
+void sort_array(char name[][20], double st[][FAT], int flag) {
+    char tmp[20];
+    for (int i = 0; i < TALL; i++) {
+        for (int j = 0; j < TALL - i - 1; j++) {
+            if (flag == 0) {//0:ç”±å¤§åˆ°å°
                 if (st[j][3] < st[j + 1][3]) {
-                    for (int k = 0;k < FAT;k++) {
+                    copy(name[j], tmp);
+                    copy(name[j + 1], name[j]);
+                    copy(tmp, name[j + 1]);
+                    for (int k = 0; k < FAT; k++) {
                         swap(&st[j][k], &st[j + 1][k]);
                     }
                 }
             }
-            else if (flag == 1) {//1: ¥Ñ¤p¨ì¤j
+            else if (flag == 1) {//1: ç”±å°åˆ°å¤§
                 if (st[j][3] > st[j + 1][3]) {
-                    for (int k = 0;k < FAT;k++) {
+                    copy(name[j], tmp);
+                    copy(name[j + 1], name[j]);
+                    copy(tmp, name[j + 1]);
+                    for (int k = 0; k < FAT; k++) {
                         swap(&st[j][k], &st[j + 1][k]);
                     }
                 }
             }
         }
     }
-    
 }
-void swap(double * p1, double * p2) {
+void swap(double* p1, double* p2) {
     double hold = *p1;
     *p1 = *p2;
     *p2 = hold;
 }
-void copy(char* left,char* right) {
+void copy(const char* left, char* right) {
     int i = 0;
-    for (;left[i] != '\0';i++) {
-        
+    for (; left[i] != '\0'; i++) {
         right[i] = left[i];
     }
     right[i] = '\0';
