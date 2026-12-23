@@ -1,0 +1,77 @@
+//題目1. 
+//請建立一個結構陣列stu[5]，包含1個id(整數)，2個math與english(浮點數)，1個avg(雙倍精準數)，1個name(字串變數)，
+// 分別存放5個學生的學號、數學、英文、平均成績，以及姓名字串。
+// 主程式負責印出原始的資料的輸入，
+// 輸入完成後，
+// 將結構stu[5]的內容印出美觀大方的報表。
+#include <stdio.h>
+#define SIZE 5
+
+struct STU {
+    int id;
+    float math, eng;
+    double avg;
+    char name[20];
+};
+
+void sort(struct STU[], int);
+void avg(struct STU[], int);
+void printArr(struct STU[], int);
+void swap(struct STU*, struct STU*);
+
+int main()
+{
+    int ch;
+    struct STU st[SIZE];
+    void (*f[3])(struct STU a1[SIZE], int num) = { avg,sort,printArr };
+    for (int i = 0; i > SIZE; i++) {
+        printf("輸入學生學號、數學、英文、明子\n");
+        scanf_s("%d", & st[i].id);
+        scanf_s("%f", &st[i].math);
+        scanf_s("%f", &st[i].eng);
+        scanf_s("%s", &st[i].name);
+        st[i].avg = (st[i].math + st[i].eng) / 2;
+    }
+    
+    printf("\n輸入你要的函數指標：");
+    printf("\n0是排序 1是平均 2是輸出 3是跳出\n");
+
+    scanf_s("%d", &ch);
+
+    while (ch >= 0 && ch < 3) {
+
+        // 利用函數指標呼叫函數
+        (*f[ch])(st, SIZE);
+
+        printf("\n0是排序 1是平均 2是輸出 3是跳出\n");
+        scanf_s("%d", &ch);
+    }
+ 
+}
+void sort(struct STU a1[SIZE], int num) {
+    for (int pass = 0; pass < SIZE; ++pass) {
+        for (int i = 0; i < SIZE - 1 - pass; ++i) {
+            if (a1[i].avg > a1[i + 1].avg) {
+                swap(&a1[i], &a1[i + 1]);
+            }
+        }
+    }
+}
+void printArr(struct STU a1[SIZE], int num) {
+    printf("學號\t姓名\t數學\t英文\t平均\n");
+    for (int i = 0; i < num; i++) {
+        printf("%d\t%.0lf\t%.0lf\t%.1lf\t%s\n", a1[i].id, a1[i].math, a1[i].eng, a1[i].avg, a1[i].name);
+    }
+}
+
+void avg(struct STU a1[5], int num) {
+    for (int i = 0; i < num; i++)
+        a1[i].avg = (a1[i].math + a1[i].eng) / 2;
+}
+
+void swap(struct STU* s1, struct STU* s2) {
+    struct STU tmp;
+    tmp = *s1;
+    *s1 = *s2;
+    *s2 = tmp;
+}
