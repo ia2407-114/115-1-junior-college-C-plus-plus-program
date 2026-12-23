@@ -27,9 +27,9 @@ int main()
 
 	void (*f[3])(Student[], int) = { sort, avg, printArr };
 
-	printf("\n­ì©l¸ê®Æ\n");
+	printf("\nåŸå§‹è³‡æ–™\n");
 	printf("================================\n");
-	printf("  ¾Ç¸¹    ©m¦W  ¼Æ¾Ç  ­^¤å\n");
+	printf("  å­¸è™Ÿ    å§“å  æ•¸å­¸  è‹±æ–‡\n");
 	printf("--------------------------------\n");
 	for (i = 0; i < NUM; i++)
 	{
@@ -78,9 +78,9 @@ void printArr(Student a[], int num)
 	int i, j, rank;
 	double max, min;
 
-	printf("\n¦¨ÁZ³øªí(¥­§¡¥Ñ¤j¨ì¤p)\n");
+	printf("\næˆç¸¾å ±è¡¨(å¹³å‡ç”±å¤§åˆ°å°)\n");
 	printf("========================================\n");
-	printf("  ¦W¦¸  ¾Ç¸¹    ©m¦W  ¼Æ¾Ç  ­^¤å    ¥­§¡\n");
+	printf("  åæ¬¡  å­¸è™Ÿ    å§“å  æ•¸å­¸  è‹±æ–‡    å¹³å‡\n");
 	printf("----------------------------------------\n");
 	for (i = 0; i < num; i++)
 	{
@@ -104,6 +104,6 @@ void printArr(Student a[], int num)
 		if (a[i].avg < min)
 			min = a[i].avg;
 	}
-	printf("³Ì°ª¥­§¡: %.2f\n", max);
-	printf("³Ì§C¥­§¡: %.2f\n", min);
+	printf("æœ€é«˜å¹³å‡: %.2f\n", max);
+	printf("æœ€ä½å¹³å‡: %.2f\n", min);
 }
