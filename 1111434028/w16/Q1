@@ -1,0 +1,96 @@
+#include<stdio.h>
+#define SIZE 5
+#define EXAM 4
+
+struct student{
+    int id;
+    char name[20];
+    float math, eng;
+    double avg;
+};
+typedef struct student s;
+s stu[5];
+void sort(s stu[], int num);
+void printArr(s stu[], int num);
+void avg(s stu[], int num);
+void swap(s* stu1, s*stu2);
+//void copy1(char* s1, const char* s2);  //字串拷貝 
+
+int main()
+{
+    int choice;
+    //const char* stu_name[SIZE] = { "Danny","Mary","Jimmy","Peter","Sue" };
+    //char stu1_name[10][20];
+    void (*f[3])(s stu[], int) = { sort , avg, printArr };
+    for (int i = 0; i < SIZE; i++) {
+        printf("\n請輸入學號");
+        scanf_s("%d", &stu[i].id);
+        printf("\n請輸入學生名字");
+        scanf_s("%s", stu[i].name, (unsigned int)sizeof(stu[i].name));
+        printf("\n請輸入數學和英文");
+        scanf_s("%f %f", &stu[i].math, &stu[i].eng);
+
+        stu[i].avg = (stu[i].math + stu[i].eng) / 2;
+    }
+    //int studentGrade[SIZE][EXAM] = { {1,74,55,0},{2,56,88,0}, {3,84,11,0}, {4,88,52,0}, {5,100,100,0} };
+    scanf_s("%u", &choice);
+    while (choice >= 0 && choice < 3) {
+        (*f[choice])(stu, SIZE);
+       
+        scanf_s("%u", &choice);
+    }
+    
+       
+    printArr(stu, SIZE);
+    avg(stu, SIZE);
+    sort(stu, SIZE);
+    printArr(stu, SIZE);
+
+}
+
+/*void copy1(char* s1, const char* s2)
+{
+   for (; ((*s1 = *s2) != '\0'); ++s1, ++s2);
+}*/
+
+void avg(s stu[], int num) {
+    for (int i = 0; i < SIZE; i++) {
+        stu[i].avg = (stu[i].math + stu[i].eng) / 2;
+    }
+}
+
+void sort(s stu[], int num) {
+    char temp[20];
+    for (int pass = 1; pass < SIZE; ++pass) {
+        for (int i = 0; i < SIZE - 1; ++i) {
+            if (stu[i].avg > stu[i + 1].avg) {
+                swap(&stu[i], &stu[i+1]);
+                // swap(name[i], name[i + 1]);
+                //copy1(temp, name[i]);
+                //copy1(name[i], name[i + 1]);
+                //copy1(name[i + 1], temp);
+
+            }
+        }
+    }
+}
+//}
+void printArr(s stu[], int num) {
+
+    puts("\n排序後成績：\n");
+    printf("學號   姓名      國文   數學    平均 名次\n");
+    for (int i = 0; i < SIZE; ++i)
+        printf("%4d %8s %6f %6f %6lf %4d\n", stu[i].id, stu[i].name, stu[i].math, stu[i].eng, stu[i].avg,6-(i+1));
+    puts("\n");
+    puts("");
+    printf("最大平均： %f\n", stu[num-1].avg);
+    printf("最小平均： %f\n", stu[0].avg);
+}
+
+void swap(s * stu1, s* stu2 ) {
+    s* temp;
+    temp = stu1;
+    stu1 = stu2;
+    stu2 = temp;
+
+}
