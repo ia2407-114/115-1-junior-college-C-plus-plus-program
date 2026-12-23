@@ -1,0 +1,86 @@
+#include<stdio.h>
+#define SIZE 5
+#define EXAM 4
+
+typedef struct s
+{
+    int id;
+    char name[20];
+    float math, eng;
+    double avg;
+};
+
+void sort(s stu[], int num);
+void printArr(s stu[], int num);
+void avg(s stu[], int num);
+void swap(s* stu1, s* stu2);
+//void copy1(char* s1, const char* s2);  
+
+int main()
+{
+    s myS[SIZE];
+    s *stu = &myS[0];
+    int choice;
+    void (*f[3])(s stu[], int) = { sort , avg, printArr };
+
+    for (int i = 0; i < SIZE; i++) {
+        printf("輸入學生學號:");
+        scanf_s("%d", &stu[i].id);
+        printf("輸入學生姓名:");
+        scanf_s("%s", stu[i].name,(unsigned)sizeof(stu[i].name));
+        printf("輸入學生數學跟英文成績:");
+        scanf_s("%f %f", &stu[i].math, &stu[i].eng);
+
+        stu[i].avg = (stu[i].math + stu[i].eng) / 2.0;
+    }
+      
+    printf("%s", "Enter a number between 0 and 2, 3 to end: ");
+    scanf_s("%d", &choice);
+
+    while (choice >= 0 && choice < 3) {
+        (f[choice])(stu, SIZE);
+        printf("%s", "Enter a number between 0 and 2, 3 to end: ");
+        scanf_s("%d", &choice);
+    }
+
+}
+//void copy1(char* s1, const char* s2)
+//{
+//    for (; ((*s1 = *s2) != '\0'); ++s1, ++s2);
+//}
+
+void avg(s stu[], int num) {
+    for (int i = 0; i < SIZE; i++) {
+        stu[i].avg = (stu[i].math + stu[i].eng )/ 2;
+    }
+}
+
+void sort(s stu[], int num) {
+    for (int pass = 1; pass < SIZE; ++pass) {
+        for (int i = 0; i < SIZE - 1; ++i) {
+            if (stu[i].avg < stu[i + 1].avg) {
+                swap(&stu[i], &stu[i + 1]);
+            }
+        }
+    }
+}
+
+void printArr(s stu[], int num) {
+
+    puts("\n排序後成績：\n");
+    printf("學號   姓名      數學   英文    平均 名次\n");
+    for (int i = 0; i < SIZE; ++i)
+        printf("%4d %8s %6.1f %6.1f %6.1lf %4d\n", stu[i].id, stu[i].name, stu[i].math, stu[i].eng, stu[i].avg, i + 1);
+    puts("\n");
+    puts("");
+    printf("最大平均： %lf\n", stu[SIZE - 1].avg);
+    printf("最小平均： %lf\n", stu[0].avg);
+}
+
+void swap(s* stu1, s* stu2)
+{
+    s temp;
+    temp = *stu1;
+    *stu1 = *stu2;
+    *stu2 = temp;
+}
