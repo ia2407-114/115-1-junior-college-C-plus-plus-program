@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <stdio.h>
 #define StudentCount 5
 #define SubjectCount 2
