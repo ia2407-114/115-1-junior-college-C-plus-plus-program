@@ -1,0 +1,76 @@
+#include <stdio.h>
+#include <string.h>
+#define SIZE 5
+struct Student {
+    int id;
+    float math;
+    float english;
+    double avg;
+    char name[20];
+};
+void sort(struct Student stu[], int num);
+void avg(struct Student stu[], int num);
+void printArr(struct Student stu[], int num);
+void swap(struct Student* s1, struct Student* s2);
+int main() {
+    struct Student stu[SIZE] = {
+        {1, 74.0, 55.0, 0.0, "Danny"},
+        {2, 56.0, 88.0, 0.0, "Mary"},
+        {3, 84.0, 11.0, 0.0, "Jimmy"},
+        {4, 88.0, 52.0, 0.0, "Peter"},
+        {5, 100.0, 100.0, 0.0, "Sue"}
+    };
+    void (*f[3])(struct Student[], int) = { sort, avg, printArr };
+    puts("原始學生成績資料");
+    printArr(stu, SIZE);
+    int choice;
+    printf("\n請輸入選項 (0: 排序, 1: 計算平均, 2: 印出報表, 3: 結束並產生最終報表): ");
+    scanf_s("%d", &choice);
+    while (choice >= 0 && choice < 3) {
+        (*f[choice])(stu, SIZE);
+        printf("\n請輸入選項 (0: 排序, 1: 計算平均, 2: 印出報表, 3: 結束並產生最終報表): ");
+        scanf_s("%d", &choice);
+    }
+    avg(stu, SIZE);
+    sort(stu, SIZE);
+    puts("\n 最終成績總報表 ");
+    printArr(stu, SIZE);
+}
+void avg(struct Student stu[], int num) {
+    for (int i = 0; i < num; i++) {
+        stu[i].avg = (stu[i].math + stu[i].english) / 2.0;
+    }
+}
+void sort(struct Student stu[], int num) {
+    for (int pass = 1; pass < num; ++pass) {
+        for (int i = 0; i < num - 1; ++i) {
+            if (stu[i].avg < stu[i + 1].avg) {
+                swap(&stu[i], &stu[i + 1]);
+            }
+        }
+    }
+}
+void swap(struct Student* s1, struct Student* s2) {
+    struct Student temp = *s1;
+    *s1 = *s2;
+    *s2 = temp;
+}
+void printArr(struct Student stu[], int num) {
+    printf("\n");
+    printf("%-6s %-10s %8s %8s %10s %6s\n", "學號", "姓名", "數學", "英文", "平均成績", "名次");
+    printf("\n");
+    for (int i = 0; i < num; ++i) {
+        printf("%-6d %-10s %8.1f %8.1f %10.2lf %6d\n",
+            stu[i].id,
+            stu[i].name,
+            stu[i].math,
+            stu[i].english,
+            stu[i].avg,
+            i + 1);
+    }
+    printf("\n");
+    if (stu[0].avg > 0) {
+        printf("最高平均： %.2lf (%s)\n", stu[0].avg, stu[0].name);
+        printf("最低平均： %.2lf (%s)\n", stu[num - 1].avg, stu[num - 1].name);
+    }
+}
