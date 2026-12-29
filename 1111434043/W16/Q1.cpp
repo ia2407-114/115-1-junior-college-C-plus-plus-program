@@ -1,9 +1,10 @@
 /*
-�D��1. 
-�Ыإߤ@�ӵ��c�}�Cstu[5]�A�]�t1��id(���)�A2��math�Penglish(�B�I��)�A1��avg(������Ǽ�)�A1��name(�r���ܼ�)�A
-���O�s��5�Ӿǥͪ��Ǹ��B�ƾǡB�^��B�������Z�A�H�Ωm�W�r��C
-�D�{���t�d�L�X��l����ƪ���J�A��J������A
-�N���cstu[5]�����e�L�X���[�j�誺�����C
+嗚嗚嗚我要加分( ˶･̆⤙･̆˶ )
+題目1. 
+請建立一個結構陣列stu[5]，包含1個id(整數)，2個math與english(浮點數)，1個avg(雙倍精準數)，1個name(字串變數)，
+分別存放5個學生的學號、數學、英文、平均成績，以及姓名字串。
+主程式負責印出原始的資料的輸入，輸入完成後，
+將結構stu[5]的內容印出美觀大方的報表。
 */
 #define SIZE 5
 #define len 50
@@ -21,19 +22,19 @@ void sort(struct STU data[SIZE]);
 int main() {
     struct STU st[SIZE];
     for (int i = 0;i < SIZE;i++) {
-        printf("��J��%d��ǥͪ��Ǹ��B�ƾǡB�^��A�H�Ωm�W�r��\n",i+1);
+        printf("輸入第%d位學生的學號、數學、英文，以及姓名字串\n",i+1);
         scanf_s("%d",&st[i].id);
         scanf_s("%f", &st[i].math );
         scanf_s("%f", &st[i].eng);
-        //���Z�������������q����N�n�A�]�i�H���������N��(���n��U�檺���Ѯ���)�A�q���|�ۤv�p��
+        //成績的平均直接給電腦算就好，也可以直接給任意值(但要把下行的註解拿掉)，電腦會自己計算
         //scanf_s("%lf", &st[i].avg);
         st[i].avg = (st[i].math + st[i].eng) / 2;
-        scanf_s("%s", st[i].name, len);//�[�᭱���¼Ʀr�O���F���q���ɩw�r��d��A�ڬO�Υ���(len)�g���A�]�i�H�ί¼Ʀr�p50������J
+        scanf_s("%s", st[i].name, len);//加後面的純數字是為了讓電腦界定字串範圍，我是用巨集(len)寫的，也可以用純數字如50直接輸入
     }
-    printf("�Ƨǫe:\n");
+    printf("排序前:\n");
     printArr(st);
     sort(st);
-    printf("�Ƨǫ�:\n");
+    printf("排序後:\n");
     printArr(st);
 }
 
@@ -44,11 +45,11 @@ void swap(struct STU* p1, struct STU* p2) {
 }
 void printArr(struct STU st[SIZE]) {
     for (int i = 0;i < SIZE;i++) {
-        printf("\n�Ǹ�:%d\t\t", st[i].id);
-        printf("�ƾ�:%.0f\t\t", st[i].math);//�p�G��J���Ȧ��p���I�i�H��%.0f��.0����
-        printf("�^��:%.0f\t\t", st[i].eng);
-        printf("�������Z:%.2lf\t\t", st[i].avg);
-        printf("�m�W:%s\n", st[i].name);
+        printf("\n學號:%d\t\t", st[i].id);
+        printf("數學:%.0f\t\t", st[i].math);//如果輸入的值有小數點可以把%.0f的.0拿掉
+        printf("英文:%.0f\t\t", st[i].eng);
+        printf("平均成績:%.2lf\t\t", st[i].avg);
+        printf("姓名:%s\n", st[i].name);
     }
 }
 void sort(struct STU data[SIZE]) {
