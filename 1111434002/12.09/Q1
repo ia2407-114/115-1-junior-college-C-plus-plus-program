@@ -1,0 +1,78 @@
+#include<stdio.h>
+#define STU 5
+#define SCORE 4
+void sort_arry(const char* NAME[],int students[STU][SCORE],int flag);
+void swap(int *num1, int *num2);
+int main(void)
+{
+	int flag;
+    const char* NAME [] = {"Doggy","Kiki","Kent","Ariel","Lucy"};
+    int students[STU][SCORE] =
+    {
+        {3, 95, 88,0},
+        {4, 60, 75,0},
+        {1, 85, 90,0},        
+        {5, 88, 92,0},
+        {2, 72, 68,0},
+    };
+    for (int i = 0; i < STU; i++)
+    {
+        students[i][3] = (students[i][1] + students[i][2]) / 2;
+    }
+    printf("姓名 / 學號 / 數學 / 英文 / 平均成績：\n");
+    for (int i = 0; i < STU; i++)
+    {       
+        printf("%s / %d / %d / %d / %d\n",NAME[i], students[i][0], students[i][1], students[i][2], students[i][3]);
+    }
+    printf("旗標為：\n");
+    scanf_s("%d", & flag);
+    sort_arry(NAME, students, flag);
+    return 0;
+}
+void sort_arry(const char* NAME[], int students[STU][SCORE], int flag)
+{
+    const char* temp_name;
+    for (int i = 0; i < STU-1; i++)
+    {
+        for (int j = 0; j < STU-1; j++)
+        {
+            if (flag == 0)
+            {
+                if (students[j][3] < students[j + 1][3])
+                {
+                    swap(&students[j][0], &students[j + 1][0]);
+                    temp_name = NAME[j];
+                    NAME[j] = NAME[j+1];
+                    NAME[j + 1] = temp_name;
+
+                }                    
+            }
+            else if(flag == 1)
+            {
+                if (students[j][3] > students[j + 1][3])
+                {
+                    swap(&students[j][0], &students[j + 1][0]);
+                    temp_name = NAME[j];
+                    NAME[j] = NAME[j + 1];
+                    NAME[j + 1] = temp_name;
+                }                    
+            }
+        }
+    }
+    printf("\n排序後結果為：\n\n");
+    printf("姓名 / 學號 / 數學 / 英文 / 平均成績：\n");
+    for (int i = 0; i < STU; i++)
+    {
+        printf("%s / %d / %d / %d / %d\n", NAME[i], students[i][0], students[i][1], students[i][2], students[i][3]);
+    }    
+}
+void swap(int* num1, int* num2)
+{
+    int temp;
+    for (int i = 0; i < SCORE; i++)
+    {
+        temp = *(num1 + i);
+        *(num1 + i) = *(num2 + i);
+        *(num2 + i) = temp;
+    }  
+}
