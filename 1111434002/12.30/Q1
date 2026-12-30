@@ -1,0 +1,28 @@
+#include<stdio.h>
+struct students
+{
+	int id;
+	float math;
+	float eng;
+	double avg;
+	char name[20];
+};
+int main(void)
+{
+	FILE* stuPtr;
+	struct students stu[5] = { 0,0.0,0.0,0.0,""};	
+	fopen_s(&stuPtr,"students.dat", "wb");
+	if (stuPtr == NULL)
+	{
+		printf("file open error");
+	}
+	else
+	{
+		for (int i = 0; i < 100; i++)
+		{
+			fwrite(&stu, sizeof(struct students), 1, stuPtr);
+		}
+	}
+	fclose(stuPtr);
+	return 0;
+}
