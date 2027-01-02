@@ -28,9 +28,7 @@ int main(void)
 	};
 	printf("原始資料：\n\n學號  姓名   數學       英文       平均成績\n");
 	for (int i = 0;i < SIZE;i++)
-	{
 		printf("%4d %6s %7f %10f %11lf\n", stu[i].id, stu[i].name, stu[i].math, stu[i].eng, stu[i].avg);
-	}
 	void(*f[3])(struct students stu[SIZE], int num) = { sort,avg ,printArr };
 	printf("Enter a number between 0 and 2, 3 to end：\n");
 	scanf_s("%d", &choice);
@@ -50,9 +48,7 @@ int main(void)
 void avg(struct students stu[], int num)
 {
 	for (int i = 0;i < num;i++)
-	{
 		stu[i].avg = (stu[i].math + stu[i].eng) / 2.0;
-	}
 }
 void sort(struct students stu[], int num)
 {
@@ -65,8 +61,7 @@ void sort(struct students stu[], int num)
 			{
 				temp = stu[j];
 				stu[j] = stu[j + 1];
-				stu[j + 1] = temp;
-				
+				stu[j + 1] = temp;				
 			}
 		}
 	}
